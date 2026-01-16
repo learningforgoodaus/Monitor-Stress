@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stress Continuum Interaction</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Brand Colors:
+       Lavender: #C6B4D9 
+       Purple: #513873 (Primary/Active)
+       Deep: #413659 (Text)
+       Light: #F2F2F2 (Tile Background)
+       Rose: #9C7F9D
+       Page Background: #f6f5f8
+    */
+    :root {
+      --color-lavender: #C6B4D9;
+      --color-purple: #513873;
+      --color-deep: #413659;
+      --color-light: #F2F2F2;
+      --color-rose: #9C7F9D;
+      --color-bg-page: #f6f5f8;
+    }
+
+    body {
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      background-color: var(--color-bg-page);
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .container {
+      background-color: white;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+      max-width: 900px;
+      width: 100%;
+      padding: 30px;
+      text-align: center;
+      border: 2px solid var(--color-lavender);
+    }
+
+    h1 {
+      color: var(--color-purple);
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .intro-p {
+      color: var(--color-deep);
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 25px;
+      font-weight: 400;
+    }
+
+    .tile-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    /* Styling for the clickable tiles at the top */
+    .info-tile {
+      background-color: var(--color-light);
+      border: 2px solid var(--color-lavender);
+      border-radius: 12px;
+      padding: 15px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: calc(25% - 15px);
+      min-width: 160px;
+      box-sizing: border-box;
+      color: var(--color-deep);
+    }
+
+    .info-tile:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 15px rgba(81, 56, 115, 0.1);
+      background-color: var(--color-lavender);
+    }
+
+    .info-tile.active {
+      background-color: var(--color-purple);
+      color: white;
+      border-color: var(--color-deep);
+      transform: translateY(-5px);
+      box-shadow: 0 8px 15px rgba(81, 56, 115, 0.2);
+    }
+
+    .info-tile svg {
+      margin-bottom: 8px;
+      width: 36px;
+      height: 36px;
+      transition: color 0.2s ease;
+    }
+    
+    .info-tile.active svg {
+      color: white;
+      stroke: white !important;
+    }
+
+    .info-tile span {
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+    }
+
+    /* Content area below the tiles */
+    .reveal-content {
+      background-color: var(--color-bg-page);
+      border: 2px solid var(--color-lavender);
+      border-radius: 12px;
+      padding: 25px;
+      text-align: left;
+      min-height: 140px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      font-size: 1.1rem;
+      color: var(--color-deep);
+      line-height: 1.7;
+      transition: opacity 0.4s ease;
+      opacity: 0;
+      border-left: 8px solid var(--color-purple);
+    }
+
+    .reveal-content.visible {
+      opacity: 1;
+    }
+
+    .status-badge {
+      display: inline-block;
+      width: fit-content;
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      color: white;
+    }
+
+    .content-title {
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--color-purple);
+      margin-bottom: 5px;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .tile-container {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .info-tile {
+        width: 100%;
+        min-width: unset;
+        flex-direction: row;
+        gap: 15px;
+        padding: 12px;
+        text-align: left;
+        justify-content: flex-start;
+      }
+      
+      .info-tile svg {
+        margin-bottom: 0;
+        width: 30px;
+        height: 30px;
+      }
+
+      h1 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>The Stress Continuum</h1>
+    <p class="intro-p">Monitoring your health is part of proactive wellbeing. Use the levels below to track stress as a potential indicator of vicarious trauma or the impact of responding to DFV.</p>
+
+    <div class="tile-container" id="infoTiles">
+      <!-- Level 1 -->
+      <div class="info-tile active" data-topic="level-1">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+        </svg>
+        <span>Level 1: Healthy</span>
+      </div>
+      
+      <!-- Level 2 -->
+      <div class="info-tile" data-topic="level-2">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#eab308" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+        </svg>
+        <span>Level 2: Reacting</span>
+      </div>
+      
+      <!-- Level 3 -->
+      <div class="info-tile" data-topic="level-3">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+        </svg>
+        <span>Level 3: Injured</span>
+      </div>
+      
+      <!-- Level 4 -->
+      <div class="info-tile" data-topic="level-4">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+        </svg>
+        <span>Level 4: Ill</span>
+      </div>
+    </div>
+
+    <!-- Content Area below the tiles -->
+    <div class="reveal-content visible" id="revealedInfo">
+      <span id="statusBadge" class="status-badge" style="background-color: #22c55e;">Thriving</span>
+      <span id="contentTitle" class="content-title">Level 1: Healthy</span>
+      <div id="contentText">
+        At this level, you are functioning well and feel mentally and physically fit. You have a consistent mood, sleep well, and remain socially active. You are able to handle everyday workplace pressures with resilience and maintain your usual performance levels.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const infoTilesArr = document.querySelectorAll('.info-tile');
+    const revealedInfo = document.getElementById('revealedInfo');
+    const contentTitle = document.getElementById('contentTitle');
+    const contentText = document.getElementById('contentText');
+    const statusBadge = document.getElementById('statusBadge');
+
+    const contentMap = {
+      'level-1': {
+        title: "Level 1: Healthy",
+        tag: "Thriving",
+        color: "#22c55e",
+        text: "At this level, you are functioning well and feel mentally and physically fit. You have a consistent mood, sleep well, and remain socially active. You are able to handle everyday workplace pressures with resilience and maintain your usual performance levels."
+      },
+      'level-2': {
+        title: "Level 2: Reacting",
+        tag: "Stressed",
+        color: "#eab308",
+        text: "You may start to feel irritable, nervous, or sad. Common signs include trouble sleeping, decreased social activity, and difficulty procrastinating. At this stage, self-care strategies like transition routines and micro-breaks are essential to prevent further escalation."
+      },
+      'level-3': {
+        title: "Level 3: Injured",
+        tag: "Distressed",
+        color: "#f97316",
+        text: "Stress has become persistent. You may experience anger, pervasive anxiety, or lingering sadness. Sleep is often disturbed, and you might start withdrawing from colleagues or friends. This is a critical point to consider professional support or accessing your EAP."
+      },
+      'level-4': {
+        title: "Level 4: Ill",
+        tag: "Crisis",
+        color: "#ef4444",
+        text: "At this level, you may experience panic attacks, clinical depression, or an inability to function at work. Social isolation is common. This stage requires professional intervention. Remember, reaching out for help is a sign of strength and the first step toward recovery."
+      }
+    };
+
+    infoTilesArr.forEach(tile => {
+      tile.addEventListener('click', () => {
+        // Active class toggle
+        infoTilesArr.forEach(t => t.classList.remove('active'));
+        tile.classList.add('active');
+
+        // Transition content
+        revealedInfo.style.opacity = '0';
+        
+        setTimeout(() => {
+          const topic = tile.getAttribute('data-topic');
+          const data = contentMap[topic];
+          
+          contentTitle.textContent = data.title;
+          contentText.textContent = data.text;
+          statusBadge.textContent = data.tag;
+          statusBadge.style.backgroundColor = data.color;
+          
+          revealedInfo.style.opacity = '1';
+        }, 200);
+      });
+    });
+
+    window.onload = () => {
+      revealedInfo.classList.add('visible');
+    };
+  </script>
+</body>
+</html>
